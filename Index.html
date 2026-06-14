@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Football - FIFA World Cup 2026 Merchandise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a472a 0%, #0f3a1f 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding: 1.5rem;
+            flex-wrap: wrap;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav button {
+            background: transparent;
+            border: 1px solid #ddd;
+            padding: 0.7rem 1.3rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav button:hover {
+            background: #f0f0f0;
+            border-color: #1a472a;
+        }
+
+        .nav button.active {
+            background: #1a472a;
+            color: white;
+            border-color: #1a472a;
+        }
+
+        .hero {
+            background: white;
+            padding: 3rem 2rem;
+            margin: 2rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1a472a;
+        }
+
+        .hero p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: #1a472a;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 71, 42, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 1.5rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #1a472a;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-card:hover {
+            border-color: #1a472a;
+            box-shadow: 0 6px 16px rgba(26, 71, 42, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            background: #e8f5e9;
+            color: #1a472a;
+            padding: 0.4rem 0.8rem;
+            display: inline-block;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-rating {
+            font-size: 0.9rem;
+            color: #f59e0b;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a472a;
+            margin-bottom: 1rem;
+        }
+
+        .add-btn {
+            background: #1a472a;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .add-btn:hover {
+            background: #0f3a1f;
+            transform: scale(1.02);
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff6f00;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-header {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #1a472a;
+        }
+
+        .cart-count {
+            background: #c62828;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .cart-items {
+            margin-bottom: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .cart-items::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .cart-items::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .cart-items::-webkit-scrollbar-thumb {
+            background: #1a472a;
+            border-radius: 10px;
+        }
+
+        .cart-item {
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .cart-item-price {
+            color: #1a472a;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .item-controls {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .qty-btn {
+            background: #e8f5e9;
+            border: 1px solid #1a472a;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 700;
+            color: #1a472a;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #1a472a;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #ffebee;
+            color: #c62828;
+            border: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            flex: 1;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .cart-empty {
+            color: #999;
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-total {
+            background: #1a472a;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .total-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .whatsapp-btn:hover:not(:disabled) {
+            background: #1fae53;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .clear-cart-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .clear-cart-btn:hover {
+            background: #f5f5f5;
+            border-color: #1a472a;
+            color: #1a472a;
+        }
+
+        .main-content {
+            margin-right: 380px;
+        }
+
+        @media (max-width: 1024px) {
+            .cart-sidebar {
+                width: 320px;
+            }
+
+            .main-content {
+                margin-right: 320px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+                margin-top: 2rem;
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav {
+                flex-direction: column;
+            }
+
+            .nav button {
+                width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+                margin: 2rem 1rem;
+            }
+
+            .hero {
+                margin: 1rem;
+                padding: 2rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .product-image {
+                height: 120px;
+                font-size: 3rem;
+            }
+
+            .product-price {
+                font-size: 1.2rem;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                margin: 2rem 1rem;
+            }
+
+            .feature {
+                padding: 1.5rem 1rem;
+            }
+
+            .cart-items {
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚽ Viva Football</h1>
+        <p>Official FIFA World Cup 2026 Merchandise</p>
+    </div>
+
+    <div class="main-content">
+        <div class="nav" id="navBar">
+            <button class="nav-btn active" onclick="filterCategory('all')">All Products</button>
+            <button class="nav-btn" onclick="filterCategory('jerseys')">Jerseys</button>
+            <button class="nav-btn" onclick="filterCategory('accessories')">Accessories</button>
+            <button class="nav-btn" onclick="filterCategory('collectibles')">Collectibles</button>
+            <button class="nav-btn" onclick="filterCategory('apparel')">Apparel</button>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <h2>Celebrate World Cup 2026</h2>
+                <p>Get your official merchandise now! Premium quality items from trusted brands. Free shipping on orders over $100.</p>
+                <button class="hero-cta" onclick="document.querySelector('.products-grid').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-title">Authentic</div>
+                    <div class="feature-text">Official licensed products</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <div class="feature-title">Fast Shipping</div>
+                    <div class="feature-text">Worldwide delivery</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💯</div>
+                    <div class="feature-title">Quality</div>
+                    <div class="feature-text">Premium materials</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Secure</div>
+                    <div class="feature-text">100% safe checkout</div>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            🛒 Shopping Cart
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-total">
+            <div class="total-label">Total:</div>
+            <div class="total-amount" id="totalAmount">$0.00</div>
+        </div>
+        <button class="whatsapp-btn" id="whatsappBtn" onclick="sendViaWhatsApp()" disabled>
+            <span>📱</span> Order via WhatsApp
+        </button>
+        <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            { name: 'Home Jersey 2026', category: 'jerseys', price: 89.99, emoji: '👕', rating: '⭐⭐⭐⭐⭐ (324)', badge: 'New' },
+            { name: 'Away Jersey 2026', category: 'jerseys', price: 89.99, emoji: '👕', rating: '⭐⭐⭐⭐⭐ (298)', badge: '' },
+            { name: 'Classic Cap', category: 'accessories', price: 29.99, emoji: '🧢', rating: '⭐⭐⭐⭐⭐ (156)', badge: 'Hot' },
+            { name: 'Team Scarf', category: 'accessories', price: 34.99, emoji: '🧣', rating: '⭐⭐⭐⭐ (203)', badge: '' },
+            { name: 'Signed Match Ball', category: 'collectibles', price: 199.99, emoji: '⚽', rating: '⭐⭐⭐⭐⭐ (89)', badge: 'Rare' },
+            { name: 'Trophy Replica', category: 'collectibles', price: 149.99, emoji: '🏆', rating: '⭐⭐⭐⭐⭐ (112)', badge: '' },
+            { name: 'Track Pants', category: 'apparel', price: 59.99, emoji: '👖', rating: '⭐⭐⭐⭐ (276)', badge: '' },
+            { name: 'Casual T-Shirt', category: 'apparel', price: 24.99, emoji: '👕', rating: '⭐⭐⭐⭐⭐ (445)', badge: 'Sale' },
+            { name: 'Performance Socks', category: 'accessories', price: 19.99, emoji: '🎽', rating: '⭐⭐⭐⭐⭐ (134)', badge: '' },
+            { name: 'Official Photo Book', category: 'collectibles', price: 44.99, emoji: '📸', rating: '⭐⭐⭐⭐⭐ (78)', badge: '' },
+            { name: 'Sports Backpack', category: 'accessories', price: 74.99, emoji: '🎒', rating: '⭐⭐⭐⭐ (267)', badge: 'Hot' },
+            { name: 'Training Jacket', category: 'apparel', price: 79.99, emoji: '🧥', rating: '⭐⭐⭐⭐⭐ (198)', badge: '' }
+        ];
+
+        let cart = [];
+
+        // Initialize products grid
+        function initializeProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = products.map((product, index) => `
+                <div class="product-card" data-category="${product.category}" onclick="addToCart(${index})">
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        ${product.badge ? `<span class="badge">${product.badge}</span>` : ''}
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">${product.rating}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart function
+        function addToCart(index) {
+            const product = products[index];
+            const existingItem = cart.find(item => item.name === product.name);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartCountDiv = document.getElementById('cartCount');
+            const totalDiv = document.getElementById('totalAmount');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                cartCountDiv.textContent = '0';
+                totalDiv.textContent = '$0.00';
+                whatsappBtn.disabled = true;
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const subtotal = (item.price * item.quantity).toFixed(2);
+                total += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)} × ${item.quantity} = $${subtotal}</div>
+                        <div class="item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">−</button>
+                            <span style="flex: 1; text-align: center; font-weight: 600;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = html;
+            cartCountDiv.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            totalDiv.textContent = '$' + total.toFixed(2);
+            whatsappBtn.disabled = false;
+        }
+
+        // Update quantity
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // Remove item
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (cart.length > 0 && confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                updateCart();
+            }
+        }
+
+        // Filter products
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Send via WhatsApp
+        function sendViaWhatsApp() {
+            if (cart.length === 0) return;
+            
+            // CHANGE THIS TO YOUR WHATSAPP BUSINESS NUMBER
+            const whatsappNumber = '212612345678'; // Format: Country code + number without + or spaces
+            
+            let message = '🛍️ *VIVA FOOTBALL - ORDER REQUEST* 🛍️\n\n';
+            message += '═══════════════════════════════════\n\n';
+            message += '*📦 PRODUCTS:*\n\n';
+            
+            let total = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                message += `✓ ${item.name}\n`;
+                message += `  Qty: ${item.quantity} × $${item.price.toFixed(2)} = $${subtotal.toFixed(2)}\n\n`;
+                total += subtotal;
+            });
+            
+            message += '═══════════════════════════════════\n\n';
+            message += `*💰 TOTAL AMOUNT: $${total.toFixed(2)}*\n\n`;
+            message += '═══════════════════════════════════\n\n';
+            message += '*📝 NEXT STEPS:*\n';
+            message += '1. Confirm your order\n';
+            message += '2. Provide shipping address\n';
+            message += '3. Choose payment method\n';
+            message += '4. Track your delivery\n\n';
+            message += '✉️ I\'m ready to complete this purchase!';
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeProducts);
+    </script>
+</body>
+</html>
